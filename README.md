@@ -46,6 +46,21 @@ The purpose of sharing this project is to help future participants and students 
 - Trained model (best.pt)
 - Custom server for local testing
 
+## Mission Testing and Server Communication
+
+This project supports two testing modes:
+
+- Fixed mission testing for initial debugging.
+- Randomized mission testing for different patient
+  and hospital assignments.
+
+For detailed instructions, refer to:
+
+[Server Communication and Testing Guide](SERVER_GUIDE.md)
+
+[Project Execution Guide](HOW_TO_RUN.md)
+
+
 ## Original Reference
 
 This project is based on the official NXP Robotics repository:
