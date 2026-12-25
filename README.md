@@ -1,3 +1,43 @@
+# NXP Cup India 2026 – My Project Solution
+
+## About This Repository
+
+This repository contains my implementation of the NXP Cup India 2026 Autonomous Medical Response Challenge.
+
+The purpose of sharing this project is to help future participants and students understand autonomous navigation, robotics, computer vision and simulation-based development.
+
+## Technologies Used
+
+- ROS 2
+- Gazebo Simulator
+- CogniPilot
+- Python
+- Computer Vision
+
+## Project Components
+
+- Autonomous navigation
+- Line following
+- QR code detection
+- Edge vector processing
+- Object recognition
+- Trained model (best.pt)
+- Custom server for local testing
+
+## Original Reference
+
+This project is based on the official NXP Robotics repository:
+
+https://github.com/NXP-Robotics/NXP_CUP_INDIA_2026
+
+The original documentation and project structure have been retained for educational and reference purposes.
+
+---
+
+# Official NXP Documentation
+
+
+
 # NXP India CUP 2026: Autonomous Medical Response
 
 ![NXP CUP](Images/NXPCUP.png)
