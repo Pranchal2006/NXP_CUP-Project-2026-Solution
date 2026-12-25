@@ -7,14 +7,17 @@ package_name = 'b3rb_ros_line_follower'
 standard_data_files = [
     ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
     ('share/' + package_name, ['package.xml']),
+    # ADDED THIS LINE SO ROS 2 COPIES YOUR .pt MODEL:
+    (os.path.join('share', package_name), ['best.pt']), 
 ]
 
 setup(
     name=package_name,
     version='0.0.0',
     packages=find_packages(exclude=['test']),
+    include_package_data=True,
     package_data={
-        package_name: ['*.h5'],
+        package_name: ['*.pt', '*.h5'],
     },
     data_files=standard_data_files,
     install_requires=['setuptools'],
@@ -30,6 +33,7 @@ setup(
             'runner = b3rb_ros_line_follower.b3rb_ros_line_follower:main',
             'detect = b3rb_ros_line_follower.b3rb_ros_object_recog:main',
             'qr_detect = b3rb_ros_line_follower.b3rb_ros_qr_detector:main',
+            'server = b3rb_ros_line_follower.municipal_server:main',
         ],
     },
 )

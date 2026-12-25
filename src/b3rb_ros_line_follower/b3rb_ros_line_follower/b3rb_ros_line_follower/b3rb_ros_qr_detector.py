@@ -22,10 +22,10 @@ import numpy as np
 # HINT: If you want to use pyzbar for QR code detection, you can install it using:
 # pip install pyzbar
 # And uncomment/import it here:
-# try:
-#     from pyzbar import pyzbar
-# except ImportError:
-#     pyzbar = None
+try:
+    from pyzbar import pyzbar
+except ImportError:
+    pyzbar = None
 
 class QRDetector(Node):
     """
@@ -75,7 +75,15 @@ class QRDetector(Node):
         - Ensure to pre-process the image (e.g., convert to grayscale, thresholding, cropping to region 
           of interest where the building/QR board is expected to appear) to improve speed and reliability.
         """
-        # --- Method 1: Using OpenCV Built-in QR Detector ---
+        # --- Method 1: Using Pyzbar ---
+        if pyzbar is not None:
+            # Pyzbar tends to work better with grayscale images
+            gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+            decoded_objects = pyzbar.decode(gray)
+            for obj in decoded_objects:
+                return obj.data.decode('utf-8')
+
+        # --- Method 2: Fallback to OpenCV Built-in QR Detector ---
         try:
             detector = cv2.QRCodeDetector()
             data, bbox, straight_qrcode = detector.detectAndDecode(image)
@@ -83,12 +91,6 @@ class QRDetector(Node):
                 return data
         except Exception as e:
             self.get_logger().debug(f"OpenCV QR Detection failed: {e}")
-
-        # --- Method 2: Placeholder for Pyzbar ---
-        # if pyzbar is not None:
-        #     decoded_objects = pyzbar.decode(image)
-        #     for obj in decoded_objects:
-        #         return obj.data.decode('utf-8')
 
         return None
 
@@ -101,7 +103,8 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 if __name__ == '__main__':
     main()

@@ -29,9 +29,11 @@ BLUE_COLOR = (255, 0, 0)
 GREEN_COLOR = (0, 255, 0)
 
 # HINT: You can adjust what percentage of the image from the bottom is analyzed.
-# Lower portions are closer to the buggy, while upper portions see further ahead.
-VECTOR_IMAGE_HEIGHT_PERCENTAGE = 0.225
+# Increased from 0.225 to 0.35 so that BOTH track boundary lines stay visible
+# in the threshold crop for significantly longer, reducing single-line hugging.
+VECTOR_IMAGE_HEIGHT_PERCENTAGE = 0.35
 VECTOR_MAGNITUDE_MINIMUM = 2.25
+
 
 class EdgeVectorsPublisher(Node):
     """
@@ -92,7 +94,7 @@ class EdgeVectorsPublisher(Node):
         """
         Analyzes the binary threshold image and extracts left and right lane edge vectors.
         This uses basic contour finding and coordinates calculations.
-        
+
         You can optimize this algorithm or implement alternative methods here.
         """
         # Find contours around black edge stripes detected in the binary threshold image.
@@ -138,12 +140,12 @@ class EdgeVectorsPublisher(Node):
     def process_image_for_edge_vectors(self, image):
         """
         Applies basic preprocessing (Grayscale + Thresholding) and extracts lane vectors.
-        
+
         OPTIMIZATION HINTS:
         - White road with 2 black boundaries: Gray-level thresholding is highly sensitive to lighting.
           You can try converting the image to HSV or LAB color space to isolate the black lane boundaries
           more reliably under different lighting conditions.
-        - Inverse Perspective Mapping (IPM) / Perspective Warp: Transforming the image into a 
+        - Inverse Perspective Mapping (IPM) / Perspective Warp: Transforming the image into a
           "birds-eye view" before processing makes steering math linear and much easier to calculate.
         - Regions of Interest (ROI): Make sure to filter out the sky, horizon, or the buggy's own chassis
           to avoid spurious noise.
@@ -184,7 +186,7 @@ class EdgeVectorsPublisher(Node):
                 best_vector = side_vectors[0]
                 # Draw the selected key lane vector in green on the debug image
                 cv2.line(debug_img, tuple(best_vector[0]), tuple(best_vector[1]), GREEN_COLOR, 2)
-                
+
                 # Transform coordinates back to the original uncropped image space
                 best_vector[0][1] += self.upper_image_height
                 best_vector[1][1] += self.upper_image_height
@@ -228,6 +230,7 @@ class EdgeVectorsPublisher(Node):
 
         self.publisher_edge_vectors.publish(vectors_message)
 
+
 def main(args=None):
     rclpy.init(args=args)
     node = EdgeVectorsPublisher()
@@ -238,6 +241,7 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()
