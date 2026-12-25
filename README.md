@@ -1,12 +1,16 @@
 # NXP Cup India 2026 – My Project Solution
-## Simulation World Modifications
 
-The original NXP Raceway_1.sdf world contains
-commented-out simulation elements to allow initial
-line-following development.
+## Simulation World Configuration
 
-For the complete Autonomous Medical Response
-Challenge, the following elements have been enabled:
+The original NXP Raceway_1.sdf world has been
+preserved without modifications.
+
+For initial line-following development, use the
+default simulation world.
+
+Before running the complete Autonomous Medical
+Response Challenge, uncomment the required XML
+blocks in Raceway_1.sdf to enable:
 
 - Signboards
 - Patients and patient houses
@@ -14,13 +18,11 @@ Challenge, the following elements have been enabled:
 - Hospital parking lots
 - Parking cones
 - Obstacles and barricades
-- Additional simulation objects
 
-All original model configurations and coordinates
-have been preserved.
+World file:
+src/dream_world/dream_world/worlds/Raceway_1.sdf
 
-Modified world file:
-[src/dream_world/dream_world/worlds/Raceway_1.sdf](src/dream_world/dream_world/worlds/Raceway_1.sdf)
+
 
 ## About This Repository
 
