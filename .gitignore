@@ -1,0 +1,26 @@
+# ROS2 generated directories
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Private configuration
+.env
+.env.*
+!.env.example
